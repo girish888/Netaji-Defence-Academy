@@ -1534,10 +1534,6 @@ textarea {
   color: var(--muted);
   margin-bottom: 0;
 }
-.contact-value-missing {
-  color: var(--text-muted) !important;
-  font-style: italic;
-}
 .map-placeholder {
   min-height: 460px;
   padding: 50px;

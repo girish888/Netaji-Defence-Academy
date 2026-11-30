@@ -7,25 +7,25 @@ export default function Contact() {
     {
       icon: Phone,
       title: 'Anjaneyulu Sir',
-      value: academy.phone,
+      value: academy.phone || 'Phone number not configured',
       href: academy.phone ? `tel:${academy.phone}` : '',
     },
     {
       icon: Phone,
       title: 'Krishna Sir',
-      value: academy.secondaryPhone,
+      value: academy.secondaryPhone || 'Second phone number not configured',
       href: academy.secondaryPhone ? `tel:${academy.secondaryPhone}` : '',
     },
     {
       icon: MessageCircle,
       title: 'WhatsApp — Anjaneyulu Sir',
-      value: academy.whatsapp,
+      value: academy.whatsapp || 'WhatsApp number not configured',
       href: academy.whatsapp ? `https://wa.me/${academy.whatsapp}` : '',
     },
     {
       icon: Mail,
       title: 'Business email',
-      value: academy.email,
+      value: academy.email || 'Email address not configured',
       href: academy.email ? `mailto:${academy.email}` : '',
     },
     {
@@ -52,13 +52,7 @@ export default function Contact() {
                 <Icon size={22} />
                 <div>
                   <h3>{title}</h3>
-                  {href ? (
-                    <a href={href}>{value}</a>
-                  ) : (
-                    <p className="contact-value-missing">
-                      {value || 'Contact detail not configured'}
-                    </p>
-                  )}
+                  {href ? <a href={href}>{value}</a> : <p>{value}</p>}
                 </div>
               </div>
             ))}

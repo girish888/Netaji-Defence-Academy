@@ -6,7 +6,6 @@ import AdmissionsYear from './AdmissionsYear';
 export default function Header({ path }: { path: string }) {
   const navigationRef = useRef<HTMLElement>(null);
   const isDraggingNavigation = useRef(false);
-  const dragMovedNavigation = useRef(false);
   const dragStartX = useRef(0);
   const dragStartScrollLeft = useRef(0);
 
@@ -21,11 +20,6 @@ export default function Header({ path }: { path: string }) {
   }, [path]);
 
   const preserveNavigationPosition = (_event: MouseEvent<HTMLAnchorElement>) => {
-    if (dragMovedNavigation.current) {
-      _event.preventDefault();
-      dragMovedNavigation.current = false;
-      return;
-    }
     if (!navigationRef.current) return;
     sessionStorage.setItem(
       'academy-navigation-scroll',
@@ -38,10 +32,8 @@ export default function Header({ path }: { path: string }) {
       return;
 
     isDraggingNavigation.current = true;
-    dragMovedNavigation.current = false;
     dragStartX.current = event.clientX;
     dragStartScrollLeft.current = navigationRef.current.scrollLeft;
-    navigationRef.current.setPointerCapture(event.pointerId);
     navigationRef.current.style.cursor = 'grabbing';
   };
 
@@ -50,18 +42,23 @@ export default function Header({ path }: { path: string }) {
     if (!isDraggingNavigation.current || !navigationRef.current) return;
 
     const distance = event.clientX - dragStartX.current;
-    if (Math.abs(distance) > 3) dragMovedNavigation.current = true;
     navigationRef.current.scrollLeft = dragStartScrollLeft.current - distance;
   };
 
-  const endNavigationDrag = (event: PointerEvent<HTMLElement>) => {
+  const endNavigationDrag = () => {
     if (!isDraggingNavigation.current || !navigationRef.current) return;
 
     isDraggingNavigation.current = false;
-    if (navigationRef.current.hasPointerCapture(event.pointerId)) {
-      navigationRef.current.releasePointerCapture(event.pointerId);
-    }
+    sessionStorage.setItem(
+      'academy-navigation-scroll',
+      String(navigationRef.current.scrollLeft),
+    );
     navigationRef.current.style.cursor = 'grab';
+  };
+
+  const handleNavigationPointerLeave = () => {
+    resetNavigationBubble();
+    endNavigationDrag();
   };
 
   const handleNavigationPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -139,7 +136,7 @@ export default function Header({ path }: { path: string }) {
           onPointerMove={moveNavigationDrag}
           onPointerUp={endNavigationDrag}
           onPointerCancel={endNavigationDrag}
-          onPointerLeave={resetNavigationBubble}
+          onPointerLeave={handleNavigationPointerLeave}
         >
           {navigation.map((item) => (
             <a
