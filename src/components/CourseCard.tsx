@@ -20,13 +20,22 @@ const courseImages: Record<string, { src: string; alt: string }> = {
   army: { src: '/images/optimized/army.jpg', alt: 'Indian Army soldier' },
   police: { src: '/images/optimized/police.jpg', alt: 'Police and defence cadets' },
   'ssc-gd': { src: '/images/optimized/ssc gd.jpg', alt: 'SSC GD preparation reference' },
+  paramilitary: {
+    src: '/images/optimized/para.jpg',
+    alt: 'Paramilitary forces reference',
+  },
   others: { src: '/images/optimized/para.jpg', alt: 'Paramilitary forces reference' },
 };
 
 export default function CourseCard({ course }: { course: (typeof courses)[number] }) {
   const Icon = icons[course.icon as keyof typeof icons];
   const href = course.id === 'others' ? '/courses/others' : `/courses#${course.id}`;
-  const image = courseImages[course.id];
+  const image =
+    courseImages[course.id] ??
+    ({
+      src: '/images/optimized/NDA-2.jpeg',
+      alt: 'Netaji Defence Academy reference',
+    } as const);
 
   return (
     <a className="course-card" href={href}>

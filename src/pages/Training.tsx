@@ -22,11 +22,17 @@ export default function Training() {
           <article key={facility.name}>
             <span className="detail-number">0{index + 1}</span>
             <Activity size={30} strokeWidth={1.2} />
+            <img
+              className="training-image"
+              src={facility.image}
+              alt={`${facility.name} training reference`}
+              loading="lazy"
+            />
             <div>
               <h3>{facility.name}</h3>
               <p>{facility.description}</p>
             </div>
-            <span className="tag">Photo pending</span>
+            <span className="tag">Training reference</span>
           </article>
         ))}
       </div>

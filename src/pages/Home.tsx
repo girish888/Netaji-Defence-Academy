@@ -6,6 +6,7 @@ import {
   BookOpen,
   Activity,
   Target,
+  Users,
 } from 'lucide-react';
 import CourseCard from '../components/CourseCard';
 import { courses } from '../data/site';
@@ -14,7 +15,16 @@ import { NoticeList } from './Notifications';
 import LocationMap from '../components/LocationMap';
 
 export default function Home() {
-  const homeOrder = ['nda', 'navy', 'air-force', 'army', 'police', 'ssc-gd', 'others'];
+  const homeOrder = [
+    'nda',
+    'navy',
+    'air-force',
+    'army',
+    'police',
+    'ssc-gd',
+    'paramilitary',
+    'others',
+  ];
 
   return (
     <>
@@ -102,6 +112,25 @@ export default function Home() {
           Eligibility, age limits and selection stages depend on the official recruitment
           notification.
         </p>
+      </section>
+      <section className="section container home-achievement-summary">
+        <div className="achievement-stats">
+          <article>
+            <Users size={34} strokeWidth={1.4} />
+            <strong>100+</strong>
+            <h3>Successful students</h3>
+            <p>Students have completed their preparation journey at our academy.</p>
+          </article>
+          <article>
+            <ShieldCheck size={34} strokeWidth={1.4} />
+            <strong>5+</strong>
+            <h3>Service pathways</h3>
+            <p>
+              Our students are progressing towards leading Defence, police, and public
+              service careers.
+            </p>
+          </article>
+        </div>
       </section>
       <section className="purpose-section">
         <div className="container purpose-grid">

@@ -1,10 +1,22 @@
-import { useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { academy } from '../data/site';
 import AdmissionsYear from './AdmissionsYear';
 
 export default function Header({ path }: { path: string }) {
   const navigationRef = useRef<HTMLElement>(null);
+  const activeNavigationRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const activeLink = activeNavigationRef.current;
+    if (!activeLink) return;
+
+    activeLink.scrollIntoView({
+      behavior: 'smooth',
+      block: 'nearest',
+      inline: path === '/' ? 'start' : path === '/contact' ? 'end' : 'center',
+    });
+  }, [path]);
 
   const handleNavigationPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || !navigationRef.current) return;
@@ -84,6 +96,7 @@ export default function Header({ path }: { path: string }) {
             <a
               key={item.href}
               href={item.href}
+              ref={path === item.href ? activeNavigationRef : undefined}
               aria-current={path === item.href ? 'page' : undefined}
             >
               {item.label}

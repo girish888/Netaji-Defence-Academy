@@ -172,10 +172,22 @@ export const courses = [
       '18–23 years for SSC GD 2026, measured on 1 January 2026. Category relaxations may apply.',
   },
   {
+    id: 'paramilitary',
+    name: 'Paramilitary Forces',
+    short: 'Paramilitary',
+    number: '07',
+    icon: 'shield',
+    description:
+      'Prepare for paramilitary recruitment opportunities in BSF, CRPF, CISF, ITBP, SSB and related services.',
+    subjects: 'General awareness · Reasoning · Mathematics · Physical readiness',
+    ageCriteria:
+      'Eligibility varies by force and recruitment notification. Confirm the official notice for the relevant entry.',
+  },
+  {
     id: 'others',
     name: 'Other Courses',
     short: 'Others',
-    number: '07',
+    number: '08',
     icon: 'compass',
     description:
       'Looking for another pathway? Additional course offerings will be listed after academy confirmation.',
@@ -188,19 +200,34 @@ export const facilities = [
   {
     name: 'Running Track',
     description: 'Endurance, pacing and a consistent running routine.',
+    image: '/images/optimized/army.jpg',
   },
-  { name: 'Rope Climbing', description: 'Grip, coordination and upper-body strength.' },
-  { name: 'Pull-Ups', description: 'Progressive strength and controlled movement.' },
-  { name: 'Zigzag Running', description: 'Agility, balance and changes of direction.' },
+  {
+    name: 'Rope Climbing',
+    description: 'Grip, coordination and upper-body strength.',
+    image: '/images/optimized/para.jpg',
+  },
+  {
+    name: 'Pull-Ups',
+    description: 'Progressive strength and controlled movement.',
+    image: '/images/optimized/1000666717.webp',
+  },
+  {
+    name: 'Zigzag Running',
+    description: 'Agility, balance and changes of direction.',
+    image: '/images/optimized/1000667288.webp',
+  },
   {
     name: 'Cross Country',
     description:
       'Outdoor endurance, games and self-defence practice for all-round readiness.',
+    image: '/images/optimized/NDA-2.jpeg',
   },
   {
     name: 'Classroom',
     description:
       'Technical and non-technical course teaching with focused examination preparation.',
+    image: '/images/originals/NDA3.jpeg',
   },
 ];
 

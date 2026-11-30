@@ -8,25 +8,25 @@ export default function Contact() {
       icon: Phone,
       title: 'Anjaneyulu Sir',
       value: academy.phone,
-      href: `tel:${academy.phone}`,
+      href: academy.phone ? `tel:${academy.phone}` : '',
     },
     {
       icon: Phone,
       title: 'Krishna Sir',
       value: academy.secondaryPhone,
-      href: `tel:${academy.secondaryPhone}`,
+      href: academy.secondaryPhone ? `tel:${academy.secondaryPhone}` : '',
     },
     {
       icon: MessageCircle,
       title: 'WhatsApp — Anjaneyulu Sir',
       value: academy.whatsapp,
-      href: `https://wa.me/${academy.whatsapp}`,
+      href: academy.whatsapp ? `https://wa.me/${academy.whatsapp}` : '',
     },
     {
       icon: Mail,
       title: 'Business email',
       value: academy.email,
-      href: `mailto:${academy.email}`,
+      href: academy.email ? `mailto:${academy.email}` : '',
     },
     {
       icon: MapPin,
@@ -52,7 +52,13 @@ export default function Contact() {
                 <Icon size={22} />
                 <div>
                   <h3>{title}</h3>
-                  {href ? <a href={href}>{value}</a> : <p>{value}</p>}
+                  {href ? (
+                    <a href={href}>{value}</a>
+                  ) : (
+                    <p className="contact-value-missing">
+                      {value || 'Contact detail not configured'}
+                    </p>
+                  )}
                 </div>
               </div>
             ))}

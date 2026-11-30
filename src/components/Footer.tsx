@@ -37,7 +37,14 @@ export default function Footer() {
         <div className="footer-enquiry">
           <h2>Your future starts with a step.</h2>
           <p>Explore your options. Ask your questions. Start preparing.</p>
-          {academy.phone && <a href={`tel:${academy.phone}`}>Call {academy.phone}</a>}
+          <div className="footer-contact-details">
+            <a href={academy.phone ? `tel:${academy.phone}` : '/contact'}>
+              {academy.phone ? `Call ${academy.phone}` : 'Phone number not configured'}
+            </a>
+            <a href={academy.email ? `mailto:${academy.email}` : '/contact'}>
+              {academy.email || 'Email address not configured'}
+            </a>
+          </div>
           <a href="/registration">
             Make an enquiry <ArrowUpRight size={17} />
           </a>
