@@ -1,4 +1,4 @@
-import { useEffect, useRef, type PointerEvent, type MouseEvent } from 'react';
+import { useEffect, useRef, type PointerEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { academy } from '../data/site';
 import AdmissionsYear from './AdmissionsYear';
@@ -19,7 +19,7 @@ export default function Header({ path }: { path: string }) {
     });
   }, [path]);
 
-  const preserveNavigationPosition = (_event: MouseEvent<HTMLAnchorElement>) => {
+  const preserveNavigationPosition = () => {
     if (!navigationRef.current) return;
     sessionStorage.setItem(
       'academy-navigation-scroll',
