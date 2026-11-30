@@ -1,22 +1,68 @@
-import { useEffect, useRef, type PointerEvent } from 'react';
+import { useEffect, useRef, type PointerEvent, type MouseEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { academy } from '../data/site';
 import AdmissionsYear from './AdmissionsYear';
 
 export default function Header({ path }: { path: string }) {
   const navigationRef = useRef<HTMLElement>(null);
-  const activeNavigationRef = useRef<HTMLAnchorElement>(null);
+  const isDraggingNavigation = useRef(false);
+  const dragMovedNavigation = useRef(false);
+  const dragStartX = useRef(0);
+  const dragStartScrollLeft = useRef(0);
 
   useEffect(() => {
-    const activeLink = activeNavigationRef.current;
-    if (!activeLink) return;
+    const navigation = navigationRef.current;
+    const savedScrollLeft = sessionStorage.getItem('academy-navigation-scroll');
+    if (!navigation || savedScrollLeft === null) return;
 
-    activeLink.scrollIntoView({
-      behavior: 'smooth',
-      block: 'nearest',
-      inline: path === '/' ? 'start' : path === '/contact' ? 'end' : 'center',
+    requestAnimationFrame(() => {
+      navigation.scrollLeft = Number(savedScrollLeft);
     });
   }, [path]);
+
+  const preserveNavigationPosition = (_event: MouseEvent<HTMLAnchorElement>) => {
+    if (dragMovedNavigation.current) {
+      _event.preventDefault();
+      dragMovedNavigation.current = false;
+      return;
+    }
+    if (!navigationRef.current) return;
+    sessionStorage.setItem(
+      'academy-navigation-scroll',
+      String(navigationRef.current.scrollLeft),
+    );
+  };
+
+  const startNavigationDrag = (event: PointerEvent<HTMLElement>) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !navigationRef.current)
+      return;
+
+    isDraggingNavigation.current = true;
+    dragMovedNavigation.current = false;
+    dragStartX.current = event.clientX;
+    dragStartScrollLeft.current = navigationRef.current.scrollLeft;
+    navigationRef.current.setPointerCapture(event.pointerId);
+    navigationRef.current.style.cursor = 'grabbing';
+  };
+
+  const moveNavigationDrag = (event: PointerEvent<HTMLElement>) => {
+    handleNavigationPointerMove(event);
+    if (!isDraggingNavigation.current || !navigationRef.current) return;
+
+    const distance = event.clientX - dragStartX.current;
+    if (Math.abs(distance) > 3) dragMovedNavigation.current = true;
+    navigationRef.current.scrollLeft = dragStartScrollLeft.current - distance;
+  };
+
+  const endNavigationDrag = (event: PointerEvent<HTMLElement>) => {
+    if (!isDraggingNavigation.current || !navigationRef.current) return;
+
+    isDraggingNavigation.current = false;
+    if (navigationRef.current.hasPointerCapture(event.pointerId)) {
+      navigationRef.current.releasePointerCapture(event.pointerId);
+    }
+    navigationRef.current.style.cursor = 'grab';
+  };
 
   const handleNavigationPointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType !== 'mouse' || !navigationRef.current) return;
@@ -89,14 +135,17 @@ export default function Header({ path }: { path: string }) {
           ref={navigationRef}
           className="navigation"
           aria-label="Main navigation"
-          onPointerMove={handleNavigationPointerMove}
+          onPointerDown={startNavigationDrag}
+          onPointerMove={moveNavigationDrag}
+          onPointerUp={endNavigationDrag}
+          onPointerCancel={endNavigationDrag}
           onPointerLeave={resetNavigationBubble}
         >
           {navigation.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              ref={path === item.href ? activeNavigationRef : undefined}
+              onClick={preserveNavigationPosition}
               aria-current={path === item.href ? 'page' : undefined}
             >
               {item.label}

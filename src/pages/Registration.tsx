@@ -61,6 +61,16 @@ export default function Registration() {
         return;
       }
     }
+    const studentMobile = String(data.get('Mobile Number') ?? '').replace(/\D/g, '');
+    const fatherMobile = String(data.get('Father’s Mobile Number') ?? '').replace(
+      /\D/g,
+      '',
+    );
+    if (fatherMobile && studentMobile === fatherMobile) {
+      setError('Student and father mobile numbers must be different.');
+      setMessage('');
+      return;
+    }
     const details: Record<string, string> = {};
     for (const [key, value] of data.entries()) {
       if (!['website', 'consent'].includes(key)) details[key] = String(value);

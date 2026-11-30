@@ -2627,6 +2627,9 @@ textarea {
 .navigation {
   position: relative;
   isolation: isolate;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-x;
   gap: 6px;
   padding: 7px;
   border: 1px solid rgba(255, 255, 255, 0.38);
