@@ -1,3 +1,7 @@
+const academyWhatsapp = '7569108860';
+const academyPhone = '7569108860';
+const academySecondaryPhone = '7013400205';
+const academyEmail = 'netajidefenceacademy26@gmail.com';
 const academyAddress =
   '9M9G+46, near by Mango Meadow Resort Netaji Defence Academy, Gowrelly, Telangana 501505';
 const academyMapUrl =
@@ -8,12 +12,11 @@ const academyMapEmbedUrl =
 export const academy = {
   name: 'Netaji Defence Academy',
   tagline: 'Your Dream, Our Mission, One Nation',
-  // Values are supplied only at build time after client confirmation.
   // Never put API keys or private credentials in VITE_* variables: browser code is public.
-  whatsapp: import.meta.env.VITE_ACADEMY_WHATSAPP ?? '',
-  phone: import.meta.env.VITE_ACADEMY_PHONE ?? '',
-  secondaryPhone: import.meta.env.VITE_ACADEMY_SECONDARY_PHONE ?? '',
-  email: import.meta.env.VITE_ACADEMY_EMAIL ?? '',
+  whatsapp: import.meta.env.VITE_ACADEMY_WHATSAPP || academyWhatsapp,
+  phone: import.meta.env.VITE_ACADEMY_PHONE || academyPhone,
+  secondaryPhone: import.meta.env.VITE_ACADEMY_SECONDARY_PHONE || academySecondaryPhone,
+  email: import.meta.env.VITE_ACADEMY_EMAIL || academyEmail,
   address: import.meta.env.VITE_ACADEMY_ADDRESS || academyAddress,
   mapUrl: import.meta.env.VITE_ACADEMY_MAP_URL || academyMapUrl,
   mapEmbedUrl: import.meta.env.VITE_ACADEMY_MAP_EMBED_URL || academyMapEmbedUrl,
