@@ -1,8 +1,7 @@
 import { createServer } from 'vite';
-import { renderToPipeableStream } from 'react-dom/server';
+import { renderToString } from 'react-dom/server';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { PassThrough } from 'node:stream';
 
 const server = await createServer({
   server: { middlewareMode: true },
@@ -16,23 +15,6 @@ try {
   const { admissionsYear } = await server.ssrLoadModule('/src/lib/logic.ts');
   const builtYear = admissionsYear();
   const template = await readFile('dist/index.html', 'utf8');
-  const renderApp = (element) =>
-    new Promise((resolve, reject) => {
-      let html = '';
-      const output = new PassThrough();
-      output.on('data', (chunk) => {
-        html += chunk.toString();
-      });
-      output.on('end', () => resolve(html));
-      const { pipe } = renderToPipeableStream(element, {
-        onAllReady() {
-          pipe(output);
-        },
-        onError(error) {
-          reject(error);
-        },
-      });
-    });
   const publicBase = (process.env.PUBLIC_BASE || '').replace(/\/+$/, '');
   const rewriteForBase = (value) => {
     if (!publicBase) return value;
@@ -113,7 +95,7 @@ try {
         )
         .replace(
           '<div id="root"></div>',
-          `<div id="root" data-admissions-year="${builtYear}">${await renderApp(createElement(App, { path: page.path }))}</div>`,
+          `<div id="root" data-admissions-year="${builtYear}">${renderToString(createElement(App, { path: page.path }))}</div>`,
         ),
     );
     const directory = `dist${page.path === '/' ? '' : page.path}`;
@@ -126,7 +108,7 @@ try {
     rewriteForBase(
       template.replace(
         '<div id="root"></div>',
-        `<div id="root" data-admissions-year="${builtYear}">${await renderApp(createElement(App, { path: '/404' }))}</div>`,
+        `<div id="root" data-admissions-year="${builtYear}">${renderToString(createElement(App, { path: '/404' }))}</div>`,
       ),
     ),
   );
