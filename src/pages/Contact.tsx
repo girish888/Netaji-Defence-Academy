@@ -1,8 +1,12 @@
 import { Phone, Mail, MapPin, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { academy } from '../data/site';
+import { normalizeWhatsappNumber } from '../lib/logic';
 import LocationMap from '../components/LocationMap';
 
 export default function Contact() {
+  const whatsappHref = academy.whatsapp
+    ? `https://wa.me/${normalizeWhatsappNumber(academy.whatsapp)}`
+    : '';
   const contacts = [
     {
       icon: Phone,
@@ -20,7 +24,7 @@ export default function Contact() {
       icon: MessageCircle,
       title: 'WhatsApp — Anjaneyulu Sir',
       value: academy.whatsapp || 'WhatsApp number not configured',
-      href: academy.whatsapp ? `https://wa.me/${academy.whatsapp}` : '',
+      href: whatsappHref,
     },
     {
       icon: Mail,
@@ -52,7 +56,8 @@ export default function Contact() {
                 <Icon size={22} />
                 <div>
                   <h3>{title}</h3>
-                  {href ? <a href={href}>{value}</a> : <p>{value}</p>}
+                  {href && <a href={href}>{value}</a>}
+                  {!href && <p>{value}</p>}
                 </div>
               </div>
             ))}

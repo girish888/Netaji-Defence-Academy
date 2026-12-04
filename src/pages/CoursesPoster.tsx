@@ -204,6 +204,14 @@ export default function CoursesPoster() {
         </div>
         <div className="poster-contact-details">
           {academy.phone && <a href={`tel:${academy.phone}`}>{academy.phone}</a>}
+          {academy.secondaryPhone && (
+            <a href={`tel:${academy.secondaryPhone}`}>{academy.secondaryPhone}</a>
+          )}
+          {academy.email && (
+            <a className="poster-email" href={`mailto:${academy.email}`}>
+              {academy.email}
+            </a>
+          )}
           {academy.address ? (
             <p>
               <MapPin size={21} /> {academy.address}
@@ -211,6 +219,9 @@ export default function CoursesPoster() {
           ) : (
             <p>Contact details will appear after academy confirmation.</p>
           )}
+          <a className="button button-gold poster-cta" href="/registration">
+            Register / Enquire <ArrowRight size={18} />
+          </a>
         </div>
       </section>
       <div className="poster-footer">YOUR DREAM ★ OUR MISSION ★ NATION&apos;S PRIDE</div>

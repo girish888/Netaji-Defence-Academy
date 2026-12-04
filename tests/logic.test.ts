@@ -65,6 +65,7 @@ test('WhatsApp message preserves punctuation and non-English text', () => {
   });
   const link = whatsappUrl('919999999999', message);
   assert.equal(new URL(link).searchParams.get('text'), message);
+  assert.ok(whatsappUrl('7569108860', message).startsWith('https://wa.me/917569108860?'));
   assert.ok(message.includes('తెలుగు + हिंदी?'));
   assert.ok(!message.includes('Empty'));
   assert.throws(() => whatsappUrl('', message));

@@ -1,20 +1,28 @@
 @import 'tailwindcss';
 
 :root {
-  font-family: Inter, Arial, sans-serif;
+  --font-sans:
+    'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont,
+    Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', serif;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   --primary: #102a56;
   --primary-dark: #0b1d3a;
   --primary-medium: #193b70;
   --secondary: #c9a227;
-  --gold-light: #d9b65d;
+  --gold-light: #e2be62;
+  --gold-text: #856108;
   --background: #ffffff;
-  --background-cream: #f5f0e6;
+  --background-cream: #f7f2e8;
   --background-blue: #edf2f8;
   --white: #ffffff;
   --heading: #102a56;
-  --text: #26364d;
-  --text-secondary: #64748b;
-  --text-muted: #8793a5;
+  --text: #1e2d45;
+  --text-secondary: #475569;
+  --text-muted: #5c6b7f;
   --text-white: #ffffff;
   --border: #dce3ec;
   --divider: #e8edf3;
@@ -245,13 +253,23 @@
   gap: 8px;
   min-width: min(100%, 390px);
 }
-.poster-contact-details a {
+.poster-contact-details a:not(.button) {
   display: flex;
   align-items: center;
   gap: 10px;
   color: var(--gold-light);
   font-size: 22px;
   font-weight: 800;
+}
+.poster-contact-details a.poster-email {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--background-blue);
+  overflow-wrap: anywhere;
+}
+.poster-contact-details a.poster-cta {
+  justify-self: start;
+  margin-top: 8px;
 }
 .poster-contact-details p {
   display: flex;
@@ -1137,7 +1155,7 @@ figcaption {
   gap: 30px;
   border-top: 1px solid var(--line);
   padding-block: 40px;
-  scroll-margin-top: 30px;
+  scroll-margin-top: 130px;
 }
 .course-detail p {
   font-size: 13px;
@@ -2585,17 +2603,19 @@ textarea {
 .site-header {
   background: linear-gradient(
     90deg,
-    var(--primary-dark) 0%,
-    var(--primary) 52%,
-    var(--primary-medium) 100%
+    rgba(11, 29, 58, 0.94) 0%,
+    rgba(16, 42, 86, 0.92) 52%,
+    rgba(25, 59, 112, 0.9) 100%
   );
-  border-bottom: 1px solid rgba(217, 182, 93, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 2px solid var(--secondary);
   box-shadow: var(--shadow-header);
-  position: relative;
-  inset: auto;
+  position: sticky;
+  top: 0;
   min-height: 0;
   padding-block: 14px;
-  z-index: 20;
+  z-index: 40;
 }
 .site-header .brand {
   padding: 7px 15px 7px 8px;
@@ -2723,12 +2743,13 @@ textarea {
   transform: translateY(-1px);
 }
 .brand-rule {
-  position: relative;
-  z-index: 21;
+  display: none;
 }
 @media (max-width: 1100px) {
+  html {
+    scroll-padding-top: 145px;
+  }
   .site-header {
-    inset: auto;
     padding-inline: 24px;
     min-height: 110px;
   }
@@ -2745,7 +2766,7 @@ textarea {
 @media (max-width: 767px) {
   html,
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   .site-header {
@@ -2899,5 +2920,145 @@ textarea {
   }
   .achievement-stats article {
     padding: 22px;
+  }
+}
+
+/* Refined typography, WCAG AA contrast on light surfaces, and layout consistency */
+h1,
+.page-intro h1,
+.section-heading h2,
+.purpose-copy h2,
+.about-content-section h2,
+.about-grid h2,
+.enquiry-band h2,
+.registration-sidebar h2,
+.contact-grid h2,
+.section-cta h2,
+.brand strong,
+.footer-brand,
+.about-point-number,
+.detail-number,
+.achievement-stats strong {
+  font-family: var(--font-serif);
+}
+
+.hero h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.09;
+}
+
+.section-heading h2,
+.purpose-copy h2,
+.about-content-section h2,
+.about-grid h2,
+.registration-sidebar h2,
+.contact-grid h2,
+.section-cta h2 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.section-heading h2 span {
+  color: var(--text-secondary);
+}
+
+.footer h2,
+.footer-brand small,
+.review-panel pre {
+  font-family: var(--font-sans);
+}
+
+.eyebrow,
+.text-link,
+.course-card-top,
+.course-link,
+.subject-line,
+.values-cards svg,
+.training-list svg,
+.contact-details svg,
+.map-placeholder svg,
+.about-point-number,
+.registration-sidebar li > span,
+.privacy-card svg,
+.achievement-stats svg,
+.location-map-info h3 svg {
+  color: var(--gold-text);
+}
+
+.eyebrow {
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.hero .eyebrow.light,
+.enquiry-band .eyebrow,
+.poster-selection .eyebrow {
+  color: var(--gold-light);
+}
+
+.verification-note {
+  color: #5f4506 !important;
+  background: #fbf4e2;
+  border-left: 3px solid var(--secondary);
+}
+
+.notice-status {
+  color: var(--success);
+  background: #eaf7f0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.button-secondary {
+  background: var(--secondary);
+  color: var(--primary-dark);
+  border-color: var(--secondary);
+}
+
+.button-secondary:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: var(--primary-dark);
+}
+
+.hero .hero-secondary {
+  background: rgba(11, 29, 58, 0.48);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: var(--radius-small);
+  font-size: 14px;
+  font-weight: 600;
+  transition:
+    background 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.hero .hero-secondary:hover {
+  background: rgba(11, 29, 58, 0.72);
+  border-color: var(--gold-light);
+  color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.course-card-image {
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: var(--background-blue);
+}
+
+@media (max-width: 1380px) and (min-width: 1101px) {
+  .site-header {
+    padding-inline: 22px;
+    gap: 14px;
+  }
+  .navigation {
+    gap: 3px;
+    padding: 5px;
+  }
+  .navigation > a {
+    padding: 9px 10px;
+    font-size: 12.5px;
   }
 }

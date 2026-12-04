@@ -108,8 +108,13 @@ export function whatsappMessage(fields: Record<string, string>): string {
   ].join('\n');
 }
 
+export function normalizeWhatsappNumber(number: string): string {
+  const digits = number.replace(/\D/g, '');
+  if (/^[6-9]\d{9}$/.test(digits)) return `91${digits}`;
+  if (/^[1-9]\d{9,14}$/.test(digits)) return digits;
+  throw new Error('A verified international WhatsApp number is required.');
+}
+
 export function whatsappUrl(number: string, message: string): string {
-  if (!/^[1-9]\d{9,14}$/.test(number))
-    throw new Error('A verified international WhatsApp number is required.');
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${normalizeWhatsappNumber(number)}?text=${encodeURIComponent(message)}`;
 }

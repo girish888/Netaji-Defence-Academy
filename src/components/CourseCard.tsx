@@ -24,7 +24,10 @@ const courseImages: Record<string, { src: string; alt: string }> = {
     src: '/images/optimized/para.jpg',
     alt: 'Paramilitary forces reference',
   },
-  others: { src: '/images/optimized/para.jpg', alt: 'Paramilitary forces reference' },
+  others: {
+    src: '/images/originals/NDA3.jpeg',
+    alt: 'Netaji Defence Academy campus entrance',
+  },
 };
 
 export default function CourseCard({ course }: { course: (typeof courses)[number] }) {

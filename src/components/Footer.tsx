@@ -9,7 +9,8 @@ export default function Footer() {
           <div className="footer-brand">
             <img src="/images/optimized/NDA-2.jpeg" alt="Netaji Defence Academy emblem" />
             <span>
-              NETAJI<small>DEFENCE ACADEMY</small>
+              NETAJI
+              <small>DEFENCE ACADEMY</small>
             </span>
           </div>
           <p>{academy.tagline}</p>
@@ -41,6 +42,9 @@ export default function Footer() {
             <a href={academy.phone ? `tel:${academy.phone}` : '/contact'}>
               {academy.phone ? `Call ${academy.phone}` : 'Phone number not configured'}
             </a>
+            {academy.secondaryPhone && (
+              <a href={`tel:${academy.secondaryPhone}`}>Call {academy.secondaryPhone}</a>
+            )}
             <a href={academy.email ? `mailto:${academy.email}` : '/contact'}>
               {academy.email || 'Email address not configured'}
             </a>

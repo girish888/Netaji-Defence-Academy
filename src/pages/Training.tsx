@@ -13,8 +13,8 @@ export default function Training() {
           </h2>
         </div>
         <p className="section-aside">
-          Explore the six training areas in the academy brief. Schedules, coaching and
-          facility photographs await confirmation.
+          Structured physical and classroom preparation across six core training areas.
+          Contact the academy for batch schedules and coaching details.
         </p>
       </div>
       <div className="training-list">
@@ -25,14 +25,16 @@ export default function Training() {
             <img
               className="training-image"
               src={facility.image}
-              alt={`${facility.name} training reference`}
+              alt={`${facility.name} training at Netaji Defence Academy`}
               loading="lazy"
             />
             <div>
               <h3>{facility.name}</h3>
               <p>{facility.description}</p>
             </div>
-            <span className="tag">Training reference</span>
+            <span className="tag">
+              {facility.name === 'Classroom' ? 'Academic coaching' : 'Physical training'}
+            </span>
           </article>
         ))}
       </div>

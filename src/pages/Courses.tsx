@@ -39,9 +39,9 @@ export default function Courses() {
                 </p>
                 {course.id === 'police' && (
                   <p className="verification-note">
-                    The 10 previously approved police information points were not
-                    supplied. They have not been recreated. Point 11: State Police —
-                    Andhra Pradesh (AP) and Telangana (TG).
+                    Includes State Police preparation for Andhra Pradesh (AP) and
+                    Telangana (TG). Full topic breakdown and batch details are confirmed
+                    at admission.
                   </p>
                 )}
                 <a className="text-link" href={`/registration?course=${course.id}`}>

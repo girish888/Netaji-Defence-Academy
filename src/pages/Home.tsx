@@ -32,7 +32,7 @@ export default function Home() {
         <div
           className="hero-image"
           role="img"
-          aria-label="Supplied Netaji Defence Academy reference artwork"
+          aria-label="Netaji Defence Academy emblem background"
         />
         <div className="hero-overlay" />
         <div className="hero-content container">
@@ -137,12 +137,12 @@ export default function Home() {
           <div className="purpose-art">
             <img
               src="/images/originals/NDA3.jpeg"
-              alt="Academy reference artwork supplied by the client"
+              alt="Netaji Defence Academy building exterior and entrance"
               loading="lazy"
               width="1280"
               height="960"
             />
-            <span>ACADEMY REFERENCE · CLIENT-SUPPLIED IMAGE</span>
+            <span>NETAJI DEFENCE ACADEMY · CAMPUS ENTRANCE</span>
           </div>
           <div className="purpose-copy">
             <p className="eyebrow">PREPARATION WITH PURPOSE</p>

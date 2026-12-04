@@ -9,6 +9,19 @@ if (!container) throw new Error('Application root is missing.');
 const app = <App path={window.location.pathname} />;
 
 if (container.hasChildNodes()) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const emptyNodes: Text[] = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node instanceof Text && !node.parentElement?.closest('pre, textarea')) {
+      const cleaned = node.nodeValue?.replace(/^\n+|\n+$/g, '') ?? '';
+      if (!cleaned) {
+        emptyNodes.push(node);
+      } else if (cleaned !== node.nodeValue) {
+        node.nodeValue = cleaned;
+      }
+    }
+  }
+  for (const node of emptyNodes) node.remove();
   hydrateRoot(container, app);
 } else {
   createRoot(container).render(app);

@@ -38,6 +38,13 @@ export default function Registration() {
   const reviewRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    const courseParam = new URLSearchParams(window.location.search).get('course');
+    if (!courseParam) return;
+    const match = courses.find((course) => course.id === courseParam);
+    if (match) setSelectedCourse(match.name);
+  }, []);
+
+  useEffect(() => {
     if (message)
       reviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [message]);
@@ -303,7 +310,8 @@ export default function Registration() {
                 type="button"
                 onClick={copyMessage}
               >
-                {copied ? <Check size={17} /> : <Copy size={17} />}
+                {copied && <Check size={17} />}
+                {!copied && <Copy size={17} />}
                 {copied ? 'Copied' : 'Copy enquiry'}
               </button>
             </div>

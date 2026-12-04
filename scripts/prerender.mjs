@@ -45,6 +45,14 @@ try {
   const origin = (process.env.SITE_URL || server.config.env.SITE_URL)?.replace(/\/$/, '');
   if (origin && !/^https:\/\/[^/]+$/.test(origin))
     throw new Error('SITE_URL must be an HTTPS origin.');
+  const formatMarkupLines = (markup) =>
+    markup
+      .replace(/>(?=<)/g, '>\n')
+      .replace(/(<\/[a-zA-Z0-9-]+>|<[a-zA-Z0-9-]+(?:\s[^>]*)?\/>|-->)(?=[^\n])/g, '$1\n')
+      .replace(/([^\n>])\s*(<[a-zA-Z0-9-]+(?:\s|>|\/))/g, (match, before, tag) => {
+        const space = match.slice(before.length, match.length - tag.length);
+        return `${before}${space}\n${tag}`;
+      });
   const escape = (value) =>
     value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
   const jsonLd = JSON.stringify({
@@ -87,6 +95,9 @@ try {
         : []),
       `<script type="application/ld+json">${jsonLd}</script>`,
     ].join('\n');
+    const rendered = formatMarkupLines(
+      renderToString(createElement(App, { path: page.path })),
+    );
     const html = rewriteForBase(
       template
         .replace(
@@ -95,7 +106,7 @@ try {
         )
         .replace(
           '<div id="root"></div>',
-          `<div id="root" data-admissions-year="${builtYear}">${renderToString(createElement(App, { path: page.path }))}</div>`,
+          `<div id="root" data-admissions-year="${builtYear}">\n${rendered}\n</div>`,
         ),
     );
     const directory = `dist${page.path === '/' ? '' : page.path}`;
@@ -103,12 +114,15 @@ try {
     await writeFile(`${directory}/index.html`, html);
   }
 
+  const rendered404 = formatMarkupLines(
+    renderToString(createElement(App, { path: '/404' })),
+  );
   await writeFile(
     'dist/404.html',
     rewriteForBase(
       template.replace(
         '<div id="root"></div>',
-        `<div id="root" data-admissions-year="${builtYear}">${renderToString(createElement(App, { path: '/404' }))}</div>`,
+        `<div id="root" data-admissions-year="${builtYear}">\n${rendered404}\n</div>`,
       ),
     ),
   );
