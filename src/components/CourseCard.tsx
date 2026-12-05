@@ -1,5 +1,6 @@
 import { Anchor, Plane, Flag, Badge, Compass, Shield, ArrowUpRight } from 'lucide-react';
 import { courses } from '../data/site';
+import ImageWithFallback from './ImageWithFallback';
 
 const icons = {
   anchor: Anchor,
@@ -10,7 +11,7 @@ const icons = {
   shield: Shield,
 };
 
-const courseImages: Record<string, { src: string; alt: string }> = {
+const courseImages: Record<string, { src: string; alt: string; fallbackSrc?: string }> = {
   nda: { src: '/images/optimized/nda.jpg', alt: 'National Defence Academy cadets' },
   navy: { src: '/images/originals/navy.jpg', alt: 'Indian Navy personnel' },
   'air-force': {
@@ -25,8 +26,9 @@ const courseImages: Record<string, { src: string; alt: string }> = {
     alt: 'Paramilitary forces reference',
   },
   others: {
-    src: '/images/originals/NDA3.jpeg',
-    alt: 'Netaji Defence Academy campus entrance',
+    src: '/images/originals/others.jpeg',
+    alt: 'Netaji Defence Academy',
+    fallbackSrc: '/images/originals/NDA3.jpeg',
   },
 };
 
@@ -42,7 +44,13 @@ export default function CourseCard({ course }: { course: (typeof courses)[number
 
   return (
     <a className="course-card" href={href}>
-      <img className="course-card-image" src={image.src} alt={image.alt} loading="lazy" />
+      <ImageWithFallback
+        className="course-card-image"
+        src={image.src}
+        fallbackSrc={image.fallbackSrc}
+        alt={image.alt}
+        loading="lazy"
+      />
       <div className="course-card-top">
         <Icon size={31} strokeWidth={1.4} />
         <span>{course.number}</span>

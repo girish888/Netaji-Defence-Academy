@@ -9,6 +9,7 @@ import {
   Users,
 } from 'lucide-react';
 import CourseCard from '../components/CourseCard';
+import ImageWithFallback from '../components/ImageWithFallback';
 import { courses } from '../data/site';
 import AdmissionsYear from '../components/AdmissionsYear';
 import { NoticeList } from './Notifications';
@@ -135,8 +136,9 @@ export default function Home() {
       <section className="purpose-section">
         <div className="container purpose-grid">
           <div className="purpose-art">
-            <img
-              src="/images/originals/NDA3.jpeg"
+            <ImageWithFallback
+              src="/images/originals/NDA 4.jpeg"
+              fallbackSrc="/images/originals/NDA3.jpeg"
               alt="Netaji Defence Academy building exterior and entrance"
               loading="lazy"
               width="1280"

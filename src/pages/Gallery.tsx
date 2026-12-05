@@ -1,8 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import ImageWithFallback from '../components/ImageWithFallback';
 import { galleryImages } from '../data/site';
 
-const categories = ['All', 'Training', 'Classrooms', 'Campus', 'Hostel', 'Events'];
+const categories = [
+  'All',
+  'Courses',
+  'Training',
+  'Classrooms',
+  'Campus',
+  'Hostel',
+  'Events',
+];
 
 export default function Gallery() {
   const [category, setCategory] = useState('All');
@@ -53,15 +62,19 @@ export default function Gallery() {
             }}
             aria-label={`Enlarge ${image.title}`}
           >
-            <img
+            <ImageWithFallback
               src={image.src}
+              fallbackSrc={image.fallbackSrc}
               alt={image.alt}
               width="1280"
               height="960"
               loading="lazy"
             />
             <span>
-              {image.title}
+              <span className="gallery-caption-copy">
+                <strong>{image.title}</strong>
+                <small>{image.description}</small>
+              </span>
               <ArrowUpRight size={18} />
             </span>
           </button>
@@ -100,7 +113,12 @@ export default function Gallery() {
         </button>
         {selected !== null && visible[selected] && (
           <>
-            <img src={visible[selected].src} alt={visible[selected].alt} />
+            <ImageWithFallback
+              key={visible[selected].src}
+              src={visible[selected].src}
+              fallbackSrc={visible[selected].fallbackSrc}
+              alt={visible[selected].alt}
+            />
             <div className="lightbox-controls">
               <button
                 type="button"
@@ -111,7 +129,10 @@ export default function Gallery() {
               >
                 <ChevronLeft />
               </button>
-              <p>{visible[selected].title}</p>
+              <div className="lightbox-caption">
+                <p>{visible[selected].title}</p>
+                <small>{visible[selected].description}</small>
+              </div>
               <button
                 type="button"
                 aria-label="Next image"

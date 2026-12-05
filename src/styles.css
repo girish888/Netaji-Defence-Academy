@@ -1263,8 +1263,25 @@ figcaption {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 18px;
   padding: 19px;
   font-size: 12px;
+}
+.gallery-caption-copy {
+  display: grid;
+  gap: 6px;
+}
+.gallery-caption-copy strong {
+  color: var(--text);
+}
+.gallery-caption-copy small,
+.lightbox-caption small {
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.gallery-item > span > svg {
+  flex: 0 0 auto;
 }
 .lightbox {
   border: 0;
@@ -1300,6 +1317,19 @@ figcaption {
 .lightbox-controls p {
   margin-bottom: 0;
   font-size: 12px;
+}
+.lightbox-caption {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.lightbox-caption p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lightbox-caption small {
+  color: #d5dce7;
 }
 .lightbox-controls button {
   border: 1px solid #66758b;

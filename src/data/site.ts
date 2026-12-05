@@ -199,52 +199,129 @@ export const courses = [
   },
 ];
 
-export const facilities = [
+export type Facility = {
+  name: string;
+  description: string;
+  image: string;
+};
+
+export const facilities: Facility[] = [
   {
     name: 'Running Track',
     description: 'Endurance, pacing and a consistent running routine.',
-    image: '/images/optimized/army.jpg',
+    image: '/images/optimized/running track.webp',
   },
   {
     name: 'Rope Climbing',
     description: 'Grip, coordination and upper-body strength.',
-    image: '/images/optimized/para.jpg',
+    image: '/images/optimized/rope.jpg',
   },
   {
     name: 'Pull-Ups',
     description: 'Progressive strength and controlled movement.',
-    image: '/images/optimized/1000666717.webp',
+    image: '/images/optimized/pull up.jpg',
   },
   {
     name: 'Zigzag Running',
     description: 'Agility, balance and changes of direction.',
-    image: '/images/optimized/1000667288.webp',
+    image: '/images/optimized/Zigzag Running.jpg',
   },
   {
     name: 'Cross Country',
     description:
       'Outdoor endurance, games and self-defence practice for all-round readiness.',
-    image: '/images/optimized/NDA-2.jpeg',
+    image: '/images/optimized/Cross Country.jpg',
   },
   {
     name: 'Classroom',
     description:
       'Technical and non-technical course teaching with focused examination preparation.',
-    image: '/images/originals/NDA3.jpeg',
+    image: '/images/optimized/1000667288.webp',
   },
 ];
 
-export const galleryImages = [
+export type GalleryImage = {
+  src: string;
+  title: string;
+  description: string;
+  category: string;
+  alt: string;
+  fallbackSrc?: string;
+};
+
+export const galleryImages: GalleryImage[] = [
+  {
+    src: '/images/optimized/nda.jpg',
+    title: 'NDA preparation',
+    description: 'Reference image for the National Defence Academy preparation pathway.',
+    category: 'Courses',
+    alt: 'National Defence Academy cadets',
+  },
+  {
+    src: '/images/originals/navy.jpg',
+    title: 'Indian Navy',
+    description: 'Reference image for Indian Navy preparation pathways.',
+    category: 'Courses',
+    alt: 'Indian Navy personnel',
+  },
+  {
+    src: '/images/optimized/air.jpg',
+    title: 'Indian Air Force',
+    description: 'Reference image for Indian Air Force preparation pathways.',
+    category: 'Courses',
+    alt: 'Indian Air Force personnel and aircraft',
+  },
+  {
+    src: '/images/optimized/army.jpg',
+    title: 'Indian Army',
+    description: 'Reference image for Indian Army preparation pathways.',
+    category: 'Courses',
+    alt: 'Indian Army soldier',
+  },
+  {
+    src: '/images/optimized/police.jpg',
+    title: 'Police Constable',
+    description: 'Reference image for police and constable preparation.',
+    category: 'Courses',
+    alt: 'Police and defence cadets',
+  },
+  {
+    src: '/images/optimized/ssc gd.jpg',
+    title: 'SSC GD',
+    description: 'Reference image for SSC GD preparation.',
+    category: 'Courses',
+    alt: 'SSC GD preparation reference',
+  },
+  {
+    src: '/images/optimized/para.jpg',
+    title: 'Paramilitary Forces',
+    description: 'Reference image for paramilitary preparation pathways.',
+    category: 'Courses',
+    alt: 'Paramilitary forces reference',
+  },
+  {
+    src: '/images/originals/others.jpeg',
+    title: 'Other Courses',
+    description: 'Reference image for other academy course pathways.',
+    category: 'Courses',
+    alt: 'Netaji Defence Academy course reference',
+    fallbackSrc: '/images/originals/NDA3.jpeg',
+  },
   {
     src: '/images/optimized/1000667288.webp',
     title: 'Classroom reference — other academy branding',
+    description:
+      'A supplied classroom reference image. The visible branding belongs to another academy.',
     category: 'Classrooms',
     alt: 'Students in a classroom with Indian Defence Academy branding; supplied reference only',
   },
   {
-    src: '/images/originals/NDA3.jpeg',
+    src: '/images/originals/NDA 4.jpeg',
     title: 'Netaji Defence Academy — building exterior',
+    description:
+      'A campus reference image. Contact the academy to confirm current facilities.',
     category: 'Campus',
     alt: 'Building exterior with a Netaji Defence Academy sign above the entrance',
+    fallbackSrc: '/images/originals/NDA3.jpeg',
   },
 ];

@@ -25,7 +25,13 @@ export default function Training() {
             <img
               className="training-image"
               src={facility.image}
-              alt={`${facility.name} training at Netaji Defence Academy`}
+              alt={
+                facility.name === 'Classroom'
+                  ? 'Classroom preparation reference image'
+                  : facility.name === 'Pull-Ups'
+                    ? 'Physical readiness reference image'
+                    : `${facility.name} training at Netaji Defence Academy`
+              }
               loading="lazy"
             />
             <div>
