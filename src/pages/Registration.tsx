@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Check, Copy, ShieldCheck } from 'lucide-react';
 import { academy, courses } from '../data/site';
 import { indiaStates } from '../data/india';
-import { whatsappMessage, whatsappUrl } from '../lib/logic';
+import { areSameMobileNumbers, whatsappMessage, whatsappUrl } from '../lib/logic';
+
+const mobileMismatchError = 'Student and father mobile numbers must not be the same.';
 
 const fields = [
   { name: 'Full Name', type: 'text', autoComplete: 'name', required: true },
@@ -49,6 +51,23 @@ export default function Registration() {
       reviewRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [message]);
 
+  function checkMobileNumbers() {
+    const form = formRef.current;
+    if (!form) return;
+    const data = new FormData(form);
+    const sameMobile = areSameMobileNumbers(
+      String(data.get('Mobile Number') ?? ''),
+      String(data.get('Father’s Mobile Number') ?? ''),
+    );
+    setError((current) =>
+      sameMobile ? mobileMismatchError : current === mobileMismatchError ? '' : current,
+    );
+    if (sameMobile) {
+      setMessage('');
+      setLink('');
+    }
+  }
+
   function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
@@ -68,13 +87,13 @@ export default function Registration() {
         return;
       }
     }
-    const studentMobile = String(data.get('Mobile Number') ?? '').replace(/\D/g, '');
-    const fatherMobile = String(data.get('Father’s Mobile Number') ?? '').replace(
-      /\D/g,
-      '',
-    );
-    if (fatherMobile && studentMobile === fatherMobile) {
-      setError('Student and father mobile numbers must be different.');
+    if (
+      areSameMobileNumbers(
+        String(data.get('Mobile Number') ?? ''),
+        String(data.get('Father’s Mobile Number') ?? ''),
+      )
+    ) {
+      setError(mobileMismatchError);
       setMessage('');
       return;
     }
@@ -184,6 +203,7 @@ export default function Registration() {
                     autoComplete={field.autoComplete}
                     required={field.required}
                     maxLength={field.type === 'date' ? undefined : 120}
+                    onChange={field.type === 'tel' ? checkMobileNumbers : undefined}
                     pattern={field.type === 'tel' ? '[6-9][0-9]{9}' : undefined}
                     title={
                       field.type === 'tel'

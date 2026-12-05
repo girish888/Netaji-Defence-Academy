@@ -108,6 +108,15 @@ export function whatsappMessage(fields: Record<string, string>): string {
   ].join('\n');
 }
 
+export function areSameMobileNumbers(
+  studentNumber: string,
+  fatherNumber: string,
+): boolean {
+  const studentMobile = studentNumber.replace(/\D/g, '');
+  const fatherMobile = fatherNumber.replace(/\D/g, '');
+  return Boolean(fatherMobile && studentMobile === fatherMobile);
+}
+
 export function normalizeWhatsappNumber(number: string): string {
   const digits = number.replace(/\D/g, '');
   if (/^[6-9]\d{9}$/.test(digits)) return `91${digits}`;

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  areSameMobileNumbers,
   admissionsYear,
   noticeStatus,
   validateNotices,
@@ -69,4 +70,11 @@ test('WhatsApp message preserves punctuation and non-English text', () => {
   assert.ok(message.includes('తెలుగు + हिंदी?'));
   assert.ok(!message.includes('Empty'));
   assert.throws(() => whatsappUrl('', message));
+});
+
+test('detects matching student and father mobile numbers', () => {
+  assert.equal(areSameMobileNumbers('9876543210', '9876543210'), true);
+  assert.equal(areSameMobileNumbers('9876543210', '987-654-3210'), true);
+  assert.equal(areSameMobileNumbers('9876543210', '9876543211'), false);
+  assert.equal(areSameMobileNumbers('9876543210', ''), false);
 });
