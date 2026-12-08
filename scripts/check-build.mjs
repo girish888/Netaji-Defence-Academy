@@ -45,6 +45,7 @@ for (const route of routes) {
   }
 }
 assert.ok(!(await readFile('dist/_headers', 'utf8')).includes('PLACEHOLDER'));
+assert.ok(!(await readFile('dist/.htaccess', 'utf8')).includes('PLACEHOLDER'));
 console.log(
   'PASS: prerendered pages, headings, titles, descriptions, JSON-LD, internal links, image paths and generated CSP.',
 );

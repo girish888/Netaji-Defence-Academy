@@ -1,4 +1,4 @@
-import { createServer } from 'vite';
+import { createServer, loadEnv } from 'vite';
 import { renderToString } from 'react-dom/server';
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -42,7 +42,12 @@ try {
     'dist/notifications.json',
     await readFile('src/data/notifications.json'),
   );
-  const origin = (process.env.SITE_URL || server.config.env.SITE_URL)?.replace(/\/$/, '');
+  const env = loadEnv('production', process.cwd(), '');
+  const origin = (
+    process.env.SITE_URL ||
+    server.config.env.SITE_URL ||
+    env.SITE_URL
+  )?.replace(/\/$/, '');
   if (origin && !/^https:\/\/[^/]+$/.test(origin))
     throw new Error('SITE_URL must be an HTTPS origin.');
   const formatMarkupLines = (markup) =>
@@ -68,6 +73,15 @@ try {
     'dist/_headers',
     headers.replace('sha256-PLACEHOLDER', `sha256-${jsonLdHash}`),
   );
+  try {
+    const htaccess = await readFile('public/.htaccess', 'utf8');
+    await writeFile(
+      'dist/.htaccess',
+      htaccess.replaceAll('sha256-PLACEHOLDER', `sha256-${jsonLdHash}`),
+    );
+  } catch {
+    // .htaccess is optional when deploying to non-Apache hosts
+  }
 
   for (const page of pages) {
     const title =
