@@ -1582,6 +1582,10 @@ textarea {
   color: var(--muted);
   margin-bottom: 0;
 }
+.contact-links {
+  display: grid;
+  gap: 6px;
+}
 .map-placeholder {
   min-height: 460px;
   padding: 50px;

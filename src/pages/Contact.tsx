@@ -7,36 +7,33 @@ export default function Contact() {
   const whatsappHref = academy.whatsapp
     ? `https://wa.me/${normalizeWhatsappNumber(academy.whatsapp)}`
     : '';
+  const officeNumbers = [academy.phone, academy.secondaryPhone].filter(Boolean);
   const contacts = [
     {
       icon: Phone,
-      title: 'Anjaneyulu Sir',
-      value: academy.phone || 'Phone number not configured',
-      href: academy.phone ? `tel:${academy.phone}` : '',
-    },
-    {
-      icon: Phone,
-      title: 'Krishna Sir',
-      value: academy.secondaryPhone || 'Second phone number not configured',
-      href: academy.secondaryPhone ? `tel:${academy.secondaryPhone}` : '',
+      title: 'Netaji Defence Academy Office Numbers',
+      links: officeNumbers.map((number) => ({ value: number, href: `tel:${number}` })),
+      fallback: 'Phone numbers not configured',
     },
     {
       icon: MessageCircle,
-      title: 'WhatsApp — Anjaneyulu Sir',
-      value: academy.whatsapp || 'WhatsApp number not configured',
-      href: whatsappHref,
+      title: 'Netaji Defence Academy WhatsApp Number',
+      links: whatsappHref ? [{ value: academy.whatsapp, href: whatsappHref }] : [],
+      fallback: 'WhatsApp number not configured',
     },
     {
       icon: Mail,
       title: 'Business email',
-      value: academy.email || 'Email address not configured',
-      href: academy.email ? `mailto:${academy.email}` : '',
+      links: academy.email
+        ? [{ value: academy.email, href: `mailto:${academy.email}` }]
+        : [],
+      fallback: 'Email address not configured',
     },
     {
       icon: MapPin,
       title: 'Visit the academy',
-      value: academy.address,
-      href: academy.mapUrl,
+      links: [{ value: academy.address, href: academy.mapUrl }],
+      fallback: '',
     },
   ];
 
@@ -51,13 +48,22 @@ export default function Contact() {
             can be the first step.
           </h2>
           <div className="contact-details">
-            {contacts.map(({ icon: Icon, title, value, href }) => (
+            {contacts.map(({ icon: Icon, title, links, fallback }) => (
               <div key={title}>
                 <Icon size={22} />
                 <div>
                   <h3>{title}</h3>
-                  {href && <a href={href}>{value}</a>}
-                  {!href && <p>{value}</p>}
+                  {links.length > 0 ? (
+                    <div className="contact-links">
+                      {links.map((item) => (
+                        <a key={item.href} href={item.href}>
+                          {item.value}
+                        </a>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>{fallback}</p>
+                  )}
                 </div>
               </div>
             ))}
