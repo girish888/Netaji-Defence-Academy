@@ -40,11 +40,16 @@ try {
         `${route} overflows at ${width}px`,
       );
       for (const image of await page.locator('img').all()) {
-        await image.evaluate((node) => {
+        await image.evaluate(async (node) => {
           node.loading = 'eager';
           node.scrollIntoView({ block: 'center' });
+          if (node.complete && node.naturalWidth > 0) return;
+          await new Promise((resolve) => {
+            node.addEventListener('load', resolve, { once: true });
+            node.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 3000);
+          });
         });
-        await page.waitForTimeout(100);
         assert.ok(
           await image.evaluate((node) => node.complete && node.naturalWidth > 0),
           `Broken image on ${route}`,
@@ -62,8 +67,23 @@ try {
   assert.equal(await page.locator('dialog').evaluate((node) => node.open), true);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('dialog').evaluate((node) => node.open), false);
+  await page.getByRole('button', { name: 'Campus', exact: true }).click();
+  assert.equal(await page.locator('.gallery-item').count(), 3);
   await page.getByRole('button', { name: 'Hostel', exact: true }).click();
+  assert.equal(await page.locator('.gallery-item').count(), 2);
+  await page.getByRole('button', { name: 'Mess', exact: true }).click();
+  assert.equal(await page.locator('.gallery-item').count(), 2);
+  await page.getByRole('button', { name: 'Events', exact: true }).click();
   await page.getByText('Photographs coming soon.').waitFor();
+  let emailPayload = null;
+  await page.route('https://api.web3forms.com/submit', async (route) => {
+    emailPayload = route.request().postDataJSON();
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ success: true, message: 'Mocked in browser QA' }),
+    });
+  });
   await page.goto('http://127.0.0.1:4173/registration');
   await page.getByRole('button', { name: 'Review registration enquiry' }).click();
   assert.equal(await page.locator('.review-panel').count(), 0);
@@ -90,8 +110,33 @@ try {
   await page.locator('select[name="Hostel Required"]').selectOption('No');
   await page.locator('textarea').fill('తెలుగు + हिंदी? & test');
   await page.locator('input[name="consent"]').check();
+  await page.locator('input[name="robotCheck"]').check();
+  const challengeLabel = await page.locator('label[for="robot-answer"]').textContent();
+  const match = challengeLabel?.match(/(\d+)\s*\+\s*(\d+)/);
+  assert.ok(match, 'Robot challenge question should appear');
+  await page.locator('#robot-answer').fill(String(Number(match[1]) + Number(match[2])));
   await page.getByRole('button', { name: 'Review registration enquiry' }).click();
   await page.getByRole('heading', { name: 'Review your enquiry', level: 2 }).waitFor();
+  assert.equal(emailPayload?.['Full Name'], 'Synthetic test user');
+  assert.equal(emailPayload?.name, 'Synthetic test user');
+  assert.equal(emailPayload?.email, 'test@example.invalid');
+  assert.ok(emailPayload?.message?.includes('Full Name: Synthetic test user'));
+  assert.equal(emailPayload?.access_key, '8868483e-0a3b-4735-a323-61318ad4613b');
+  await page
+    .getByText('Registration notification sent to netajidefenceacademy26@gmail.com.')
+    .waitFor();
+  assert.equal(await page.locator('.review-panel a[href^="mailto:"]').count(), 0);
+  await page
+    .getByRole('heading', {
+      name: 'Do you want to send your registration on WhatsApp?',
+      level: 3,
+    })
+    .waitFor();
+  await page.getByRole('button', { name: 'Yes, send on WhatsApp' }).waitFor();
+  await page.getByRole('button', { name: 'No', exact: true }).click();
+  await page
+    .getByText('No problem — your registration was not opened in WhatsApp.')
+    .waitFor();
   assert.ok(
     (await page.locator('.review-panel pre').textContent()).includes(
       'తెలుగు + हिंदी? & test',

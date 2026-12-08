@@ -56,6 +56,7 @@ jobs:
           VITE_ACADEMY_ADDRESS: ${{ vars.VITE_ACADEMY_ADDRESS }}
           VITE_ACADEMY_MAP_URL: ${{ vars.VITE_ACADEMY_MAP_URL }}
           VITE_ACADEMY_MAP_EMBED_URL: ${{ vars.VITE_ACADEMY_MAP_EMBED_URL }}
+          VITE_WEB3FORMS_KEY: ${{ vars.VITE_WEB3FORMS_KEY }}
 
       - name: Validate generated website
         run: node scripts/check-build.mjs

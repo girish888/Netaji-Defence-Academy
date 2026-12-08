@@ -1,10 +1,27 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { ArrowUpRight, Check, Copy, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Mail, RefreshCw, ShieldCheck } from 'lucide-react';
 import { academy, courses } from '../data/site';
 import { indiaStates } from '../data/india';
-import { areSameMobileNumbers, whatsappMessage, whatsappUrl } from '../lib/logic';
+import {
+  areSameMobileNumbers,
+  buildWeb3FormsPayload,
+  isHumanChallengeAnswerValid,
+  web3FormsEndpoint,
+  whatsappMessage,
+  whatsappUrl,
+} from '../lib/logic';
 
 const mobileMismatchError = 'Student and father mobile numbers must not be the same.';
+
+type EmailStatus = 'idle' | 'sending' | 'sent' | 'error';
+type WhatsappChoice = 'pending' | 'accepted' | 'declined';
+
+function createChallenge() {
+  return {
+    a: Math.floor(Math.random() * 8) + 2,
+    b: Math.floor(Math.random() * 8) + 1,
+  };
+}
 
 const fields = [
   { name: 'Full Name', type: 'text', autoComplete: 'name', required: true },
@@ -36,8 +53,18 @@ export default function Registration() {
   const [link, setLink] = useState('');
   const [isEditing, setIsEditing] = useState(false);
   const [selectedCourse, setSelectedCourse] = useState('');
+  const [emailStatus, setEmailStatus] = useState<EmailStatus>('idle');
+  const [emailNote, setEmailNote] = useState('');
+  const [whatsappChoice, setWhatsappChoice] = useState<WhatsappChoice>('pending');
+  const [challenge, setChallenge] = useState({ a: 4, b: 3 });
+  const [notRobotChecked, setNotRobotChecked] = useState(false);
+  const [robotAnswer, setRobotAnswer] = useState('');
   const formRef = useRef<HTMLFormElement>(null);
   const reviewRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setChallenge(createChallenge());
+  }, []);
 
   useEffect(() => {
     const courseParam = new URLSearchParams(window.location.search).get('course');
@@ -65,16 +92,22 @@ export default function Registration() {
     if (sameMobile) {
       setMessage('');
       setLink('');
+      setEmailStatus('idle');
+      setEmailNote('');
     }
   }
 
-  function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
+  async function prepareEnquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (emailStatus === 'sending') return;
     setError('');
     setCopied(false);
     setLink('');
+    setEmailStatus('idle');
+    setEmailNote('');
+    setWhatsappChoice('pending');
     const data = new FormData(event.currentTarget);
-    if (data.get('website')) return;
+    if (data.get('botcheck')) return;
     const birthDate = String(data.get('Date of Birth'));
     if (birthDate > new Date().toISOString().slice(0, 10)) {
       setError('Date of birth must not be in the future.');
@@ -97,12 +130,24 @@ export default function Registration() {
       setMessage('');
       return;
     }
+    if (
+      !notRobotChecked ||
+      !isHumanChallengeAnswerValid(challenge.a + challenge.b, robotAnswer)
+    ) {
+      setError('Please complete the "I am not a robot" verification correctly.');
+      setMessage('');
+      setChallenge(createChallenge());
+      setRobotAnswer('');
+      return;
+    }
     const details: Record<string, string> = {};
     for (const [key, value] of data.entries()) {
-      if (!['website', 'consent'].includes(key)) details[key] = String(value);
+      if (
+        !['access_key', 'botcheck', 'consent', 'robotCheck', 'robotAnswer'].includes(key)
+      )
+        details[key] = String(value);
     }
     const prepared = whatsappMessage(details);
-    setMessage(prepared);
     setIsEditing(false);
     if (academy.whatsapp) {
       try {
@@ -113,6 +158,41 @@ export default function Registration() {
         );
       }
     }
+
+    if (academy.email && academy.web3formsKey.trim()) {
+      setEmailStatus('sending');
+      try {
+        const response = await fetch(web3FormsEndpoint, {
+          method: 'POST',
+          keepalive: true,
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(buildWeb3FormsPayload(academy.web3formsKey, details)),
+        });
+        const result = (await response.json().catch(() => null)) as {
+          success?: boolean;
+          message?: string;
+        } | null;
+        if (!response.ok || result?.success !== true) {
+          setEmailStatus('error');
+          setEmailNote(
+            'Could not send email notification right now. You can try again or send via WhatsApp below.',
+          );
+        } else {
+          setEmailStatus('sent');
+          setEmailNote(`Registration notification sent to ${academy.email}.`);
+        }
+      } catch {
+        setEmailStatus('error');
+        setEmailNote(
+          'Could not send email notification right now. You can try again or send via WhatsApp below.',
+        );
+      }
+    }
+
+    setMessage(prepared);
   }
 
   function editEnquiry() {
@@ -121,7 +201,9 @@ export default function Registration() {
   }
 
   function sendToWhatsApp() {
-    if (link) window.location.assign(link);
+    if (!link) return;
+    setWhatsappChoice('accepted');
+    window.location.assign(link);
   }
 
   async function copyMessage() {
@@ -162,8 +244,11 @@ export default function Registration() {
           <li>
             <span>03</span>
             <div>
-              <h3>Send on WhatsApp</h3>
-              <p>You choose when to press Send.</p>
+              <h3>Email & WhatsApp</h3>
+              <p>
+                The academy gets an email notification, and you choose whether to send on
+                WhatsApp.
+              </p>
             </div>
           </li>
         </ol>
@@ -177,7 +262,14 @@ export default function Registration() {
         </div>
       </aside>
       <div>
-        <form ref={formRef} className="registration-form" onSubmit={prepareEnquiry}>
+        <form
+          ref={formRef}
+          className="registration-form"
+          action={web3FormsEndpoint}
+          method="POST"
+          onSubmit={prepareEnquiry}
+        >
+          <input type="hidden" name="access_key" value={academy.web3formsKey} />
           <div className="form-heading">
             <h2>Admission enquiry</h2>
             <span>* Required fields</span>
@@ -267,8 +359,8 @@ export default function Registration() {
           </div>
           <div className="honeypot" aria-hidden="true">
             <label>
-              Leave this field empty
-              <input name="website" tabIndex={-1} autoComplete="off" />
+              Leave this field unchecked
+              <input name="botcheck" type="checkbox" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
           <div id="privacy" className="privacy-notice">
@@ -276,48 +368,149 @@ export default function Registration() {
               <strong>Before you continue</strong>
             </p>
             <p>
-              Click to Chat puts your details into a WhatsApp URL. WhatsApp handles
-              information under its privacy policy. Review the message before sending. No
-              enquiry is submitted until you press Send in WhatsApp.
+              Submitting sends your enquiry details as an email notification to the
+              academy. If you choose Yes to send on WhatsApp, Click to Chat opens WhatsApp
+              with your details ready to send.
             </p>
             <label className="checkbox-label">
               <input name="consent" type="checkbox" required />I understand and agree to
               prepare my details for sharing with the academy.
             </label>
           </div>
+          <div className="robot-verification">
+            <label className="checkbox-label">
+              <input
+                name="robotCheck"
+                type="checkbox"
+                checked={notRobotChecked}
+                onChange={(event) => setNotRobotChecked(event.target.checked)}
+                required
+              />
+              I am not a robot
+            </label>
+            <div className="robot-challenge">
+              <label htmlFor="robot-answer">
+                Human verification: What is {challenge.a} + {challenge.b}? *
+              </label>
+              <div className="robot-challenge-row">
+                <input
+                  id="robot-answer"
+                  name="robotAnswer"
+                  type="text"
+                  inputMode="numeric"
+                  required
+                  value={robotAnswer}
+                  onChange={(event) => setRobotAnswer(event.target.value)}
+                  placeholder="Enter answer"
+                />
+                <button
+                  className="button button-outline"
+                  type="button"
+                  onClick={() => {
+                    setChallenge(createChallenge());
+                    setRobotAnswer('');
+                  }}
+                >
+                  <RefreshCw size={15} />
+                  New question
+                </button>
+              </div>
+            </div>
+          </div>
           {error && (
             <p className="form-error" role="alert">
               {error}
             </p>
           )}
-          <button className="button" type="submit">
-            {isEditing ? 'Update & review enquiry' : 'Review registration enquiry'}{' '}
+          <button className="button" type="submit" disabled={emailStatus === 'sending'}>
+            {emailStatus === 'sending'
+              ? 'Sending registration…'
+              : isEditing
+                ? 'Update & review enquiry'
+                : 'Review registration enquiry'}{' '}
             <ArrowUpRight size={18} />
           </button>
         </form>
         {message && (
           <section ref={reviewRef} className="review-panel" aria-live="polite">
             <h2>Review your enquiry</h2>
-            <p className="review-intro">
-              Check everything below. Edit any detail before sending it directly to the
-              academy’s WhatsApp.
-            </p>
-            <pre tabIndex={0}>{message}</pre>
-            <div className="review-actions">
+            {emailStatus !== 'idle' && (
+              <div className={`email-status email-status-${emailStatus}`} role="status">
+                <Mail size={18} />
+                <span>
+                  {emailStatus === 'sending'
+                    ? `Sending registration notification to ${academy.email}…`
+                    : emailNote}
+                </span>
+              </div>
+            )}
+            <div className="whatsapp-prompt">
               {link ? (
-                <button
-                  className="button button-gold"
-                  type="button"
-                  onClick={sendToWhatsApp}
-                >
-                  Send directly to WhatsApp <ArrowUpRight size={18} />
-                </button>
+                <>
+                  <h3>Do you want to send your registration on WhatsApp?</h3>
+                  {whatsappChoice === 'pending' && (
+                    <>
+                      <p>
+                        If you click Yes, WhatsApp will open with your filled registration
+                        details ready to send.
+                      </p>
+                      <div className="review-actions">
+                        <button
+                          className="button button-gold"
+                          type="button"
+                          onClick={sendToWhatsApp}
+                        >
+                          Yes, send on WhatsApp <ArrowUpRight size={18} />
+                        </button>
+                        <button
+                          className="button button-outline"
+                          type="button"
+                          onClick={() => setWhatsappChoice('declined')}
+                        >
+                          No
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  {whatsappChoice === 'accepted' && (
+                    <>
+                      <p>Opening WhatsApp with your registration details…</p>
+                      <div className="review-actions">
+                        <button
+                          className="button button-gold"
+                          type="button"
+                          onClick={sendToWhatsApp}
+                        >
+                          Open WhatsApp again <ArrowUpRight size={18} />
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  {whatsappChoice === 'declined' && (
+                    <>
+                      <p>No problem — your registration was not opened in WhatsApp.</p>
+                      <div className="review-actions">
+                        <button
+                          className="button button-outline"
+                          type="button"
+                          onClick={sendToWhatsApp}
+                        >
+                          Send on WhatsApp instead <ArrowUpRight size={18} />
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </>
               ) : (
                 <p className="verification-note">
-                  Sending is unavailable until the academy confirms its WhatsApp number.
-                  Your enquiry has not been submitted.
+                  WhatsApp sending is unavailable until the academy confirms its WhatsApp
+                  number. You can still copy your enquiry below.
                 </p>
               )}
+            </div>
+            <p className="review-intro">Submitted registration details:</p>
+            <pre tabIndex={0}>{message}</pre>
+            <div className="review-actions">
               <button
                 className="button button-outline"
                 type="button"
@@ -336,8 +529,8 @@ export default function Registration() {
               </button>
             </div>
             <p className="fine-print">
-              Your details are not saved by this website. WhatsApp opens with the reviewed
-              message ready for you to send.
+              Your details are not saved by this website. WhatsApp opens only if you click
+              Yes.
             </p>
           </section>
         )}

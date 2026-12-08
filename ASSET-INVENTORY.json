@@ -14,5 +14,53 @@
     "width": 1280,
     "height": 960,
     "optimized": "public/images/optimized/1000666717.webp"
+  },
+  {
+    "original": "public/images/originals/room 1.jpeg",
+    "sha256": "cba18e16aafdeb75e2a199b85afbc9ab0f9ef41195475ac22abb053a445b4263",
+    "bytes": 81315,
+    "width": 1600,
+    "height": 1200,
+    "optimized": "public/images/optimized/room-1.webp"
+  },
+  {
+    "original": "public/images/originals/room 2.jpeg",
+    "sha256": "49333ef05b0b035dcf0afc47357f5e6a50d5bce08bc475f958313d98fb183d53",
+    "bytes": 92174,
+    "width": 1600,
+    "height": 1200,
+    "optimized": "public/images/optimized/room-2.webp"
+  },
+  {
+    "original": "public/images/originals/mess 1.jpeg",
+    "sha256": "2baddecc56040bacd2d3e8a525bde37d59f52ea13fea070836043c7dc92e6500",
+    "bytes": 163290,
+    "width": 1600,
+    "height": 1200,
+    "optimized": "public/images/optimized/mess-1.webp"
+  },
+  {
+    "original": "public/images/originals/mess 2.jpeg",
+    "sha256": "293c8c212ebb646abeb56b6e2cea30001d2e4ecd36a089d1d994c25f8498ee27",
+    "bytes": 103175,
+    "width": 1600,
+    "height": 1200,
+    "optimized": "public/images/optimized/mess-2.webp"
+  },
+  {
+    "original": "public/images/originals/b 1.jpeg",
+    "sha256": "57a13318584c013027f24c500e24acdac51fd3760e684014c94d18a6489b534d",
+    "bytes": 156235,
+    "width": 1600,
+    "height": 721,
+    "optimized": "public/images/optimized/b-1.webp"
+  },
+  {
+    "original": "public/images/originals/b 2.jpeg",
+    "sha256": "ad6f9a308fb5cf0bea81969c88dfbfa87c8506df5ca5d9c9c70a449af2160e4e",
+    "bytes": 213984,
+    "width": 1600,
+    "height": 1200,
+    "optimized": "public/images/optimized/b-2.webp"
   }
 ]

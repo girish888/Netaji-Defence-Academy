@@ -1,6 +1,6 @@
-const academyWhatsapp = '7569108860';
-const academyPhone = '7569108860';
-const academySecondaryPhone = '7013400205';
+const academyWhatsapp = '8977716831';
+const academyPhone = '8977716831';
+const academySecondaryPhone = '8977716832';
 const academyEmail = 'netajidefenceacademy26@gmail.com';
 const academyAddress =
   '9M9G+46, near by Mango Meadow Resort Netaji Defence Academy, Gowrelly, Telangana 501505';
@@ -8,6 +8,7 @@ const academyMapUrl =
   'https://www.google.com/maps/place/9M9G%2B46,+near+by+Mango+Meadow+Resort+Netaji+Defence+Academy,+Gowrelly,+Telangana+501505/@17.3679508,78.6753043,76m/data=!3m1!1e3!4m12!1m5!3m4!2zMTfCsDIyJzAzLjkiTiA3OMKwNDAnMzEuNCJF!8m2!3d17.3677551!4d78.6753796!3m5!1s0x3bcb7541c19a9a9b:0xf4ed948024b5dee7!8m2!3d17.3678165!4d78.6754476!16s%2Fg%2F11thx8fylk?hl=en&entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
 const academyMapEmbedUrl =
   'https://www.google.com/maps?q=17.3678165,78.6754476&z=17&output=embed';
+const academyWeb3formsKey = '8868483e-0a3b-4735-a323-61318ad4613b';
 
 export const academy = {
   name: 'Netaji Defence Academy',
@@ -20,6 +21,7 @@ export const academy = {
   address: import.meta.env.VITE_ACADEMY_ADDRESS || academyAddress,
   mapUrl: import.meta.env.VITE_ACADEMY_MAP_URL || academyMapUrl,
   mapEmbedUrl: import.meta.env.VITE_ACADEMY_MAP_EMBED_URL || academyMapEmbedUrl,
+  web3formsKey: import.meta.env.VITE_WEB3FORMS_KEY || academyWeb3formsKey,
 };
 
 export const pages = [
@@ -323,5 +325,55 @@ export const galleryImages: GalleryImage[] = [
     category: 'Campus',
     alt: 'Building exterior with a Netaji Defence Academy sign above the entrance',
     fallbackSrc: '/images/originals/NDA3.jpeg',
+  },
+  {
+    src: '/images/optimized/b-1.webp',
+    title: 'Netaji Defence Academy — campus building view 1',
+    description:
+      'Front exterior of the Netaji Defence Academy building and campus entrance.',
+    category: 'Campus',
+    alt: 'Front exterior view of the Netaji Defence Academy building with academy signage and steps',
+    fallbackSrc: '/images/originals/b 1.jpeg',
+  },
+  {
+    src: '/images/optimized/b-2.webp',
+    title: 'Netaji Defence Academy — campus building view 2',
+    description:
+      'Angled exterior view of the Netaji Defence Academy building showing classrooms and boards.',
+    category: 'Campus',
+    alt: 'Angled exterior view of the Netaji Defence Academy building entrance and signage',
+    fallbackSrc: '/images/originals/b 2.jpeg',
+  },
+  {
+    src: '/images/optimized/room-1.webp',
+    title: 'Hostel Room 1',
+    description: 'Student accommodation room with single beds and tiled flooring.',
+    category: 'Hostel',
+    alt: 'Hostel dormitory room 1 with six single beds, mattresses, and pillows',
+    fallbackSrc: '/images/originals/room 1.jpeg',
+  },
+  {
+    src: '/images/optimized/room-2.webp',
+    title: 'Hostel Room 2',
+    description: 'Spacious student hostel dormitory room arranged with single beds.',
+    category: 'Hostel',
+    alt: 'Hostel dormitory room 2 with single beds arranged across a bright tiled room',
+    fallbackSrc: '/images/originals/room 2.jpeg',
+  },
+  {
+    src: '/images/optimized/mess-1.webp',
+    title: 'Academy Mess — dining hall in session',
+    description: 'Students seated together for meals in the academy mess hall.',
+    category: 'Mess',
+    alt: 'Students eating meals together at tables in the Netaji Defence Academy mess hall',
+    fallbackSrc: '/images/originals/mess 1.jpeg',
+  },
+  {
+    src: '/images/optimized/mess-2.webp',
+    title: 'Academy Mess — dining hall seating',
+    description: 'Clean dining hall seating and tables prepared for student meals.',
+    category: 'Mess',
+    alt: 'Interior view of the academy mess hall showing dining tables and chairs',
+    fallbackSrc: '/images/originals/mess 2.jpeg',
   },
 ];

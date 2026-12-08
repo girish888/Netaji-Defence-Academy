@@ -127,3 +127,39 @@ export function normalizeWhatsappNumber(number: string): string {
 export function whatsappUrl(number: string, message: string): string {
   return `https://wa.me/${normalizeWhatsappNumber(number)}?text=${encodeURIComponent(message)}`;
 }
+
+export const web3FormsEndpoint = 'https://api.web3forms.com/submit';
+
+export function buildWeb3FormsPayload(
+  accessKey: string,
+  fields: Record<string, string>,
+): Record<string, string> {
+  const key = accessKey.trim();
+  if (!key) throw new Error('A Web3Forms access key is required.');
+  const fullName = fields['Full Name']?.trim() || 'Student Applicant';
+  const payload: Record<string, string> = {
+    access_key: key,
+    subject: 'New Student Registration Enquiry — Netaji Defence Academy',
+    from_name: fullName,
+    name: fullName,
+    message: whatsappMessage(fields),
+  };
+  const replyTo = fields['Email ID']?.trim();
+  if (replyTo) {
+    payload.email = replyTo;
+    payload.replyto = replyTo;
+  }
+  for (const [label, value] of Object.entries(fields)) {
+    if (value.trim()) payload[label] = value.trim();
+  }
+  return payload;
+}
+
+export function isHumanChallengeAnswerValid(
+  expectedSum: number,
+  userAnswer: string,
+): boolean {
+  const trimmed = userAnswer.trim();
+  if (!/^\d+$/.test(trimmed)) return false;
+  return Number(trimmed) === expectedSum;
+}

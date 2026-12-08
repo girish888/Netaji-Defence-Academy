@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   areSameMobileNumbers,
   admissionsYear,
+  buildWeb3FormsPayload,
+  isHumanChallengeAnswerValid,
   noticeStatus,
   validateNotices,
   whatsappMessage,
@@ -66,7 +68,7 @@ test('WhatsApp message preserves punctuation and non-English text', () => {
   });
   const link = whatsappUrl('919999999999', message);
   assert.equal(new URL(link).searchParams.get('text'), message);
-  assert.ok(whatsappUrl('7569108860', message).startsWith('https://wa.me/917569108860?'));
+  assert.ok(whatsappUrl('8977716831', message).startsWith('https://wa.me/918977716831?'));
   assert.ok(message.includes('తెలుగు + हिंदी?'));
   assert.ok(!message.includes('Empty'));
   assert.throws(() => whatsappUrl('', message));
@@ -77,4 +79,25 @@ test('detects matching student and father mobile numbers', () => {
   assert.equal(areSameMobileNumbers('9876543210', '987-654-3210'), true);
   assert.equal(areSameMobileNumbers('9876543210', '9876543211'), false);
   assert.equal(areSameMobileNumbers('9876543210', ''), false);
+});
+
+test('builds Web3Forms payload and validates human verification answer', () => {
+  assert.throws(() => buildWeb3FormsPayload(' ', { 'Full Name': 'Cadet' }));
+  const payload = buildWeb3FormsPayload('test-key', {
+    'Full Name': '  Cadet Test  ',
+    'Email ID': 'cadet@example.com',
+    Message: '  ',
+  });
+  assert.equal(payload.access_key, 'test-key');
+  assert.equal(payload.from_name, 'Cadet Test');
+  assert.equal(payload.name, 'Cadet Test');
+  assert.equal(payload.email, 'cadet@example.com');
+  assert.equal(payload.replyto, 'cadet@example.com');
+  assert.ok(payload.message.includes('Full Name: Cadet Test'));
+  assert.equal('Message' in payload, false);
+
+  assert.equal(isHumanChallengeAnswerValid(9, ' 9 '), true);
+  assert.equal(isHumanChallengeAnswerValid(9, '8'), false);
+  assert.equal(isHumanChallengeAnswerValid(9, '9a'), false);
+  assert.equal(isHumanChallengeAnswerValid(9, ''), false);
 });

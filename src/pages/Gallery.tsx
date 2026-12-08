@@ -10,6 +10,7 @@ const categories = [
   'Classrooms',
   'Campus',
   'Hostel',
+  'Mess',
   'Events',
 ];
 
